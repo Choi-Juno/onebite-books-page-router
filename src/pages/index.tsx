@@ -1,3 +1,4 @@
+import SearchbarLayout from "@/components/searchbar-layout";
 import styled from "styled-components";
 
 const Title = styled.h1`
@@ -6,8 +7,12 @@ const Title = styled.h1`
 
 export default function Home() {
     return (
-        <div>
+        <>
             <Title>인덱스 페이지입니다.</Title>
-        </div>
+        </>
     );
 }
+
+Home.getLayout = (page: React.ReactNode) => {
+    return <SearchbarLayout>{page}</SearchbarLayout>;
+};
