@@ -1,6 +1,27 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import styled from "styled-components";
+
+const Form = styled.form`
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+`;
+const Input = styled.input`
+    flex: 1;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid rgb(220, 220, 220);
+`;
+const Button = styled.button`
+    width: 80px;
+    border-radius: 5px;
+    border: none;
+    background-color: rgb(37, 147, 255);
+    color: white;
+    cursor: pointer;
+`;
 
 type SearchFormData = {
     search: string;
@@ -21,13 +42,13 @@ export default function SearchbarLayout({
     useEffect(() => {});
     return (
         <div>
-            <form onSubmit={handleSubmit(onSubmit)}>
-                <input
+            <Form onSubmit={handleSubmit(onSubmit)}>
+                <Input
                     placeholder="검색어를 입력하세요..."
                     {...register("search")}
                 />
-                <button>검색</button>
-            </form>
+                <Button>검색</Button>
+            </Form>
             {children}
         </div>
     );
