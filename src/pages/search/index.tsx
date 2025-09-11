@@ -1,11 +1,15 @@
 import SearchbarLayout from "@/components/searchbar-layout";
 import { useRouter } from "next/router";
+import books from "@/mock/books.json";
+import BookItem from "@/components/book-item";
 
 export default function Page() {
     const router = useRouter();
     return (
         <>
-            <h1>검색: {router.query.q}</h1>
+            {books.map((book) => (
+                <BookItem key={book.id} {...book} />
+            ))}
         </>
     );
 }
